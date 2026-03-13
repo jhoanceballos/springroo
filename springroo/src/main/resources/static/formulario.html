@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>CRUD Usuarios</title>
+</head>
+
+<body>
+
+<h1>Gestión de Usuarios</h1>
+
+<h2>Crear Usuario</h2>
+
+<form action="/api/usuarios" method="post">
+
+    Nombre
+    <input type="text" name="nombre">
+
+    <br><br>
+
+    Correo
+    <input type="email" name="correo">
+
+    <br><br>
+
+    <button type="submit">Guardar</button>
+
+</form>
+
+<hr>
+
+<h2>Actualizar Usuario</h2>
+
+<form action="/api/usuarios" method="post">
+
+    <input type="hidden" name="_method" value="put">
+
+    ID
+    <input type="number" name="id">
+
+    <br><br>
+
+    Nombre
+    <input type="text" name="nombre">
+
+    <br><br>
+
+    Correo
+    <input type="email" name="correo">
+
+    <br><br>
+
+    <button type="submit">Actualizar</button>
+
+</form>
+
+<hr>
+
+<h2>Eliminar Usuario</h2>
+
+<form action="/api/usuarios" method="post">
+
+    <input type="hidden" name="_method" value="delete">
+
+    ID
+    <input type="number" name="id">
+
+    <br><br>
+
+    <button type="submit">Eliminar</button>
+
+</form>
+
+<hr>
+
+<h2>Consultar Usuario</h2>
+
+<form action="/api/usuarios" method="get">
+
+    Nombre
+    <input type="text" name="nombre">
+
+    <button type="submit">Buscar</button>
+
+</form>
+
+</body>
+</html>
