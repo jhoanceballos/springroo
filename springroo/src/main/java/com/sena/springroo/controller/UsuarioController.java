@@ -3,12 +3,15 @@ package com.sena.springroo.controller;
 import org.springframework.stereotype.Controller;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestParam;
-
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 import com.sena.springroo.persisten.PersistenAdmin;
 
 @Controller
 public class UsuarioController {
-
+    private static final Logger log =
+            LoggerFactory.getLogger(
+                    UsuarioController.class);
     @PostMapping("/guardar")
     public String guardarUsuario(
             @RequestParam String nombre,
@@ -16,7 +19,11 @@ public class UsuarioController {
 
         PersistenAdmin pa = new PersistenAdmin();
 
+        log.info("Guardando usuario: {}", nombre);
+
         pa.sei(nombre, correo);
+
+        log.info("Usuario guardado correctamente");
 
         return "redirect:/formulario.html";
     }

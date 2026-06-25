@@ -1,14 +1,29 @@
 package com.sena.springroo.model;
 
-public class Usuario {
+public class Usuario extends Persona {
 
     private int id;
     private String nombre;
     private String correo;
-
+    private String clave;
     public Usuario() {
+        super();
     }
 
+    public Usuario(
+            String nombre,
+            String correo,
+            String clave) {
+
+        super(nombre);
+
+        this.correo = correo;
+        this.clave = clave;
+    }
+
+    public void setClave(String clave) {
+        this.clave = clave;
+    }
     public Usuario(int id, String nombre, String correo) {
         this.id = id;
         this.nombre = nombre;
