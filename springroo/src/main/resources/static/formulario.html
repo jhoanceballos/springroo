@@ -1,88 +1,104 @@
 <!DOCTYPE html>
-<html>
+<html lang="es">
 
 <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>CRUD Usuarios</title>
+
+    <link rel="stylesheet" href="/css/estilos.css">
 </head>
 
 <body>
 
-<h1>Gestión de Usuarios</h1>
+<div class="container">
 
-<h2>Crear Usuario</h2>
+    <h1>👤 Gestión de Usuarios</h1>
 
-<form action="/api/usuarios" method="post">
+    <!-- CREAR -->
 
-    Nombre
-    <input type="text" name="nombre">
+    <div class="card">
 
-    <br><br>
+        <h2>➕ Crear Usuario</h2>
 
-    Correo
-    <input type="email" name="correo">
+        <form action="/api/usuarios" method="post">
 
-    <br><br>
+            <label>Nombre</label>
+            <input type="text" name="nombre" placeholder="Ingrese el nombre" required>
 
-    <button type="submit">Guardar</button>
+            <label>Correo</label>
+            <input type="email" name="correo" placeholder="correo@ejemplo.com" required>
 
-</form>
+            <button type="submit">Guardar</button>
 
-<hr>
+        </form>
 
-<h2>Actualizar Usuario</h2>
+    </div>
 
-<form action="/api/usuarios" method="post">
+    <!-- ACTUALIZAR -->
 
-    <input type="hidden" name="_method" value="put">
+    <div class="card">
 
-    ID
-    <input type="number" name="id">
+        <h2>✏ Actualizar Usuario</h2>
 
-    <br><br>
+        <form action="/api/usuarios" method="post">
 
-    Nombre
-    <input type="text" name="nombre">
+            <input type="hidden" name="_method" value="put">
 
-    <br><br>
+            <label>ID</label>
+            <input type="number" name="id" required>
 
-    Correo
-    <input type="email" name="correo">
+            <label>Nombre</label>
+            <input type="text" name="nombre" required>
 
-    <br><br>
+            <label>Correo</label>
+            <input type="email" name="correo" required>
 
-    <button type="submit">Actualizar</button>
+            <button type="submit">Actualizar</button>
 
-</form>
+        </form>
 
-<hr>
+    </div>
 
-<h2>Eliminar Usuario</h2>
+    <!-- ELIMINAR -->
 
-<form action="/api/usuarios" method="post">
+    <div class="card">
 
-    <input type="hidden" name="_method" value="delete">
+        <h2>🗑 Eliminar Usuario</h2>
 
-    ID
-    <input type="number" name="id">
+        <form action="/api/usuarios" method="post">
 
-    <br><br>
+            <input type="hidden" name="_method" value="delete">
 
-    <button type="submit">Eliminar</button>
+            <label>ID</label>
+            <input type="number" name="id" required>
 
-</form>
+            <button class="btn-delete" type="submit">
+                Eliminar
+            </button>
 
-<hr>
+        </form>
 
-<h2>Consultar Usuario</h2>
+    </div>
 
-<form action="/api/usuarios" method="get">
+    <!-- CONSULTAR -->
 
-    Nombre
-    <input type="text" name="nombre">
+    <div class="card">
 
-    <button type="submit">Buscar</button>
+        <h2>🔍 Buscar Usuario</h2>
 
-</form>
+        <form action="/api/usuarios" method="get">
+
+            <label>Nombre</label>
+            <input type="text" name="nombre" placeholder="Nombre del usuario">
+
+            <button type="submit">Buscar</button>
+
+        </form>
+
+    </div>
+
+</div>
 
 </body>
 </html>

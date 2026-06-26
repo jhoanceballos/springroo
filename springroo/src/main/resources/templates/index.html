@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+
+<head>
+
+    <meta charset="UTF-8">
+    <title>SpringRoo - Gestión de Usuarios</title>
+
+    <link rel="stylesheet" th:href="@{/css/estilos.css}">
+
+</head>
+
+<body>
+
+<header>
+
+    <h1>SpringRoo</h1>
+
+    <p>Sistema de Gestión de Usuarios</p>
+
+</header>
+
+<nav>
+
+    <a href="/">🏠 Inicio</a>
+
+    <a href="/usuarios">👥 Usuarios</a>
+
+    <a href="/importar">📥 Importar</a>
+
+    <a href="/exportar">📤 Exportar</a>
+
+</nav>
+
+<div class="contenedor">
+
+    <div class="tarjeta">
+
+        <h2>Registrar Usuario</h2>
+
+        <form action="/api/usuarios" method="post">
+
+            <label>Nombre</label>
+
+            <input
+                    type="text"
+                    name="nombre"
+                    required>
+
+            <label>Correo</label>
+
+            <input
+                    type="email"
+                    name="correo"
+                    required>
+
+            <label>Contraseña</label>
+
+            <input
+                    type="password"
+                    name="clave"
+                    required>
+
+            <button type="submit">
+
+                Guardar Usuario
+
+            </button>
+
+        </form>
+
+    </div>
+
+</div>
+
+<footer>
+
+    SpringRoo - Java 21 - Spring Boot - JDBC
+
+</footer>
+
+</body>
+
+</html>

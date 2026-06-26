@@ -2,26 +2,28 @@ package com.sena.springroo.persisten;
 
 import java.sql.Connection;
 import java.sql.DriverManager;
+import java.sql.SQLException;
 
 public class Conexion {
 
-    public static Connection getConexion(){
+    private static final String URL = "jdbc:mysql://localhost:3306/springroo";
+    private static final String USER = "root";
+    private static final String PASSWORD = "clave_secreta_root";
 
-        Connection con = null;
+    public static Connection getConexion() {
 
-        try{
+        try {
 
-            String url = "jdbc:mysql://localhost:3306/springroo";
-            String user = "root";
-            String pass = "";
+            Class.forName("com.mysql.cj.jdbc.Driver");
 
-            con = DriverManager.getConnection(url,user,pass);
+            return DriverManager.getConnection(URL, USER, PASSWORD);
 
-        }catch(Exception e){
-            e.printStackTrace();
+        } catch (ClassNotFoundException | SQLException e) {
+
+            throw new RuntimeException("Error al conectar con la base de datos", e);
+
         }
 
-        return con;
     }
 
 }
