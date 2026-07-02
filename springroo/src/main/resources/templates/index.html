@@ -4,7 +4,9 @@
 <head>
 
     <meta charset="UTF-8">
-    <title>SpringRoo - Gestión de Usuarios</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <title>SpringRoo</title>
 
     <link rel="stylesheet" th:href="@{/css/estilos.css}">
 
@@ -20,31 +22,20 @@
 
 </header>
 
-<nav>
-
-    <a href="/">🏠 Inicio</a>
-
-    <a href="/usuarios">👥 Usuarios</a>
-
-    <a href="/importar">📥 Importar</a>
-
-    <a href="/exportar">📤 Exportar</a>
-
-</nav>
-
 <div class="contenedor">
 
-    <div class="tarjeta">
+    <div class="card">
 
         <h2>Registrar Usuario</h2>
 
-        <form action="/api/usuarios" method="post">
+        <form action="/guardar" method="post">
 
             <label>Nombre</label>
 
             <input
                     type="text"
                     name="nombre"
+                    placeholder="Ingrese el nombre"
                     required>
 
             <label>Correo</label>
@@ -52,6 +43,7 @@
             <input
                     type="email"
                     name="correo"
+                    placeholder="correo@ejemplo.com"
                     required>
 
             <label>Contraseña</label>
@@ -59,6 +51,7 @@
             <input
                     type="password"
                     name="clave"
+                    placeholder="********"
                     required>
 
             <button type="submit">
@@ -71,11 +64,74 @@
 
     </div>
 
+    <div class="card">
+
+        <h2>Usuarios registrados</h2>
+
+        <table>
+
+            <thead>
+
+            <tr>
+
+                <th>ID</th>
+                <th>Nombre</th>
+                <th>Correo</th>
+                <th>Editar</th>
+                <th>Eliminar</th>
+
+            </tr>
+
+            </thead>
+
+            <tbody>
+
+            <tr th:each="usuario : ${usuarios}">
+
+                <td th:text="${usuario.id}"></td>
+
+                <td th:text="${usuario.nombre}"></td>
+
+                <td th:text="${usuario.correo}"></td>
+
+                <td>
+
+
+                    <a
+                            th:href="@{/editar(id=${usuario.id})}"
+                            class="editar">
+
+                        ✏ Editar
+
+                    </a>
+                </td>
+
+                <td>
+
+                    <a
+                            th:href="@{/eliminar(id=${usuario.id})}"
+                            class="eliminar"
+                            onclick="return confirm('¿Desea eliminar este usuario?')">
+
+                        🗑 Eliminar
+
+                    </a>
+
+                </td>
+
+            </tr>
+
+            </tbody>
+
+        </table>
+
+    </div>
+
 </div>
 
 <footer>
 
-    SpringRoo - Java 21 - Spring Boot - JDBC
+    SpringRoo • Java 21 • JDBC • Spring Boot
 
 </footer>
 

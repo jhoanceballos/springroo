@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="es">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <title>Editar Usuario</title>
+
+    <link rel="stylesheet"
+          th:href="@{/css/estilos.css}">
+
+</head>
+
+<body>
+
+<header>
+
+    <h1>Editar Usuario</h1>
+
+</header>
+
+<div class="contenedor">
+
+    <div class="card">
+
+        <form
+                th:action="@{/actualizar}"
+                method="post">
+
+            <input
+                    type="hidden"
+                    name="id"
+                    th:value="${usuario.id}">
+
+            <label>Nombre</label>
+
+            <input
+                    type="text"
+                    name="nombre"
+                    th:value="${usuario.nombre}">
+
+            <label>Correo</label>
+
+            <input
+                    type="email"
+                    name="correo"
+                    th:value="${usuario.correo}">
+
+            <label>Nueva contraseña</label>
+
+            <input
+                    type="password"
+                    name="clave"
+                    placeholder="Ingrese nueva contraseña">
+
+            <button>
+
+                Actualizar
+
+            </button>
+
+        </form>
+
+    </div>
+
+</div>
+
+</body>
+
+</html>

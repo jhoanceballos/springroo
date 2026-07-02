@@ -1,7 +1,7 @@
 package com.sena.springroo.persisten;
 
 import com.sena.springroo.model.Usuario;
-
+import com.sena.springroo.util.Encriptador;
 import java.sql.*;
 import java.util.ArrayList;
 import java.util.List;
@@ -18,7 +18,7 @@ public class UsuarioDAO {
 
             ps.setString(1,usuario.getNombre());
             ps.setString(2,usuario.getCorreo());
-            ps.setString(3,usuario.getClave());
+            ps.setString(3, Encriptador.encriptar(usuario.getClave()));
 
             return ps.executeUpdate()>0;
 
@@ -111,7 +111,7 @@ public class UsuarioDAO {
 
             ps.setString(1,usuario.getNombre());
             ps.setString(2,usuario.getCorreo());
-            ps.setString(3,usuario.getClave());
+            ps.setString(3, Encriptador.encriptar(usuario.getClave()));
             ps.setInt(4,usuario.getId());
 
             return ps.executeUpdate()>0;
